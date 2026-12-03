@@ -5,12 +5,11 @@ what it is. Ask yes-or-no questions, use one hint when you are stuck, and make a
 questions you need, the more points you score, and the best players reach the top of the leaderboard. The game is made
 for every age: big buttons, one-tap starter questions for younger players, and a celebration when you win.
 
-<!-- TODO: replace YOUR-USERNAME/YOUR-REPO with your GitHub repository -->
-**[⬇️ Download the game (Releases page)](https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest)**
+**[⬇️ Download the game (Releases page)](https://github.com/jehanazmin/Zippy-The-Genie/releases/latest)**
 
 ## Install and play
 
-1. **Download** the installer for your computer from the [Releases page](https://github.com/YOUR-USERNAME/YOUR-REPO/releases/latest):
+1. **Download** the installer for your computer from the [Releases page](https://github.com/jehanazmin/Zippy-The-Genie/releases/latest):
 
    | Your computer | File to download |
    |---|---|
