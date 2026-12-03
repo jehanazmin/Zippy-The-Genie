@@ -1,0 +1,167 @@
+:root {
+  --ink: #241a4d;
+  --ink-soft: #5d5486;
+  --paper: #ffffff;
+  --cloud: #f4f1ff;
+  --line: #e4defb;
+  --brand: #5b3df5;
+  --brand-dark: #3f25c9;
+  --sun: #ffd23f;
+  --sun-dark: #e0ad00;
+  --mint: #22b07d;
+  --mint-dark: #158a60;
+  --coral: #ff5d73;
+  --coral-dark: #d63a52;
+  --orange: #ff8a3d;
+  --sky: #3d8bff;
+  --grey: #9a93b8;
+  --radius: 22px;
+  --shadow: 0 10px 30px rgba(36, 26, 77, 0.15);
+  --font-display: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 210, 63, 0.35) 0 120px, transparent 121px),
+    radial-gradient(circle at 90% 20%, rgba(255, 93, 115, 0.25) 0 160px, transparent 161px),
+    radial-gradient(circle at 80% 90%, rgba(34, 176, 125, 0.25) 0 140px, transparent 141px),
+    linear-gradient(160deg, #6c4ff7 0%, #4b2fd6 55%, #3a21b0 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: 0.2px; margin: 0 0 0.4em; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+h2 { font-size: 1.6rem; }
+p { line-height: 1.55; margin: 0 0 1em; }
+a { color: var(--brand); font-weight: 700; }
+
+.page { max-width: 1040px; margin: 0 auto; padding: 24px 18px 64px; }
+.narrow { max-width: 480px; margin: 0 auto; }
+
+.card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.6);
+}
+
+.on-dark { color: #fff; }
+.on-dark p { color: rgba(255, 255, 255, 0.88); }
+.muted { color: var(--ink-soft); }
+.center { text-align: center; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.grow { flex: 1; }
+.stack > * + * { margin-top: 16px; }
+
+.btn {
+  --b: var(--brand);
+  --bd: var(--brand-dark);
+  appearance: none;
+  border: 0;
+  border-radius: 16px;
+  background: var(--b);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 14px 22px;
+  box-shadow: 0 5px 0 var(--bd);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  min-height: 52px;
+}
+.btn:hover { filter: brightness(1.07); }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--bd); }
+.btn:disabled { filter: grayscale(0.7) opacity(0.6); cursor: not-allowed; transform: none; }
+.btn:focus-visible, .input:focus-visible, .chip:focus-visible { outline: 4px solid var(--sun); outline-offset: 2px; }
+.btn.sun { --b: var(--sun); --bd: var(--sun-dark); color: var(--ink); }
+.btn.mint { --b: var(--mint); --bd: var(--mint-dark); }
+.btn.coral { --b: var(--coral); --bd: var(--coral-dark); }
+.btn.ghost { --b: var(--cloud); --bd: var(--line); color: var(--ink); }
+.btn.small { font-size: 0.95rem; padding: 8px 14px; min-height: 40px; border-radius: 12px; }
+.btn.block { width: 100%; }
+
+.field { display: block; }
+.field > span { display: block; font-weight: 800; margin-bottom: 6px; }
+.field small { display: block; color: var(--ink-soft); margin-top: 6px; font-size: 0.85rem; }
+.input {
+  width: 100%;
+  font: inherit;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 3px solid var(--line);
+  background: var(--cloud);
+  color: var(--ink);
+  transition: border-color 0.15s, background 0.15s;
+}
+.input:focus { border-color: var(--brand); background: #fff; outline: none; }
+
+.message { border-radius: 14px; padding: 12px 16px; font-weight: 700; }
+.message.error { background: #ffe8eb; color: #a1102a; }
+.message.ok { background: #e3f8ef; color: #0d6b48; }
+.message.info { background: var(--cloud); color: var(--ink); }
+
+.chip {
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.15s, background 0.15s;
+}
+.chip:hover { border-color: var(--brand); transform: translateY(-2px); }
+.chip:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.tag {
+  display: inline-block;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: var(--cloud);
+  color: var(--brand-dark);
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+
+@keyframes pop-in { 0% { transform: scale(0.3); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes spin-in { 0% { transform: scale(0) rotate(-540deg); } 80% { transform: scale(1.2) rotate(10deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes glow { 0%, 100% { box-shadow: 0 5px 0 var(--sun-dark), 0 0 0 0 rgba(255, 210, 63, 0.8); } 50% { box-shadow: 0 5px 0 var(--sun-dark), 0 0 0 12px rgba(255, 210, 63, 0); } }
+@keyframes rise { from { transform: translateY(14px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.float { animation: float 3s ease-in-out infinite; display: inline-block; }
+
+.fade-enter-active, .fade-leave-active { transition: opacity 0.25s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .card { padding: 20px; }
+}
