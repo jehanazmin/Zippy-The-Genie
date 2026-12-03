@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Twenty Questions
+Comment=Guess what the genie is thinking of in 20 questions
+Exec=@EXEC@
+Icon=twenty-questions
+Terminal=false
+Categories=Game;LogicGame;
